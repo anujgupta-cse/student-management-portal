@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}My Tests{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-white mb-4">
+            <i class="fas fa-laptop"></i> My Online Tests
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Available Tests</h5>
+            </div>
+            <div class="card-body">
+                {% if schedules %}
+                {% for schedule in schedules %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="card-title">{{ schedule.subject.name }}</h5>
+                                <p class="card-text mb-1">
+                                    <strong>Exam:</strong> {{ schedule.exam.name }}<br>
+                                    <strong>Date:</strong> {{ schedule.exam_date|date:"d M, Y" }}<br>
+                                    <strong>Duration:</strong> {{ schedule.duration_display }}<br>
+                                    <strong>Total Marks:</strong> {{ schedule.total_marks }}
+                                </p>
+                                <span class="badge bg-primary">Class {{ schedule.class_name }} - {{ schedule.section }}</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <a href="{% url 'examinations:take_test' schedule.online_test.pk %}" 
+                                   class="btn btn-success btn-lg">
+                                    <i class="fas fa-play"></i> Start Test
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No online tests available!</h5>
+                    <p>Check back later for new tests.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

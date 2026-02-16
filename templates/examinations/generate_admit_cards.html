@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Admit Cards{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-id-card"></i> Generate Admit Cards</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-light border">
+                    <h5>Exam Details</h5>
+                    <p class="mb-1"><strong>Exam:</strong> {{ exam.name }}</p>
+                    <p class="mb-1"><strong>Type:</strong> {{ exam.get_exam_type_display }}</p>
+                    <p class="mb-0"><strong>Dates:</strong> {{ exam.start_date|date:"d M, Y" }} to {{ exam.end_date|date:"d M, Y" }}</p>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Class *</label>
+                        <input type="text" name="class_name" class="form-control" 
+                               placeholder="Enter class (e.g., 10)" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Section *</label>
+                        <input type="text" name="section" class="form-control" 
+                               placeholder="Enter section (e.g., A)" required>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        Admit cards will be generated for all active students in the selected class and section.
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-info btn-lg">
+                            <i class="fas fa-id-card"></i> Generate Admit Cards
+                        </button>
+                        <a href="{% url 'examinations:exam_detail' exam.pk %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

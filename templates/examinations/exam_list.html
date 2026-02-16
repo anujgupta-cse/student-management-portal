@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Exams List{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-clipboard-list"></i> All Exams
+            </h2>
+            <a href="{% url 'examinations:exam_add' %}" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Create New Exam
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Exams Table -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">All Exams ({{ total_exams }})</h5>
+            </div>
+            <div class="card-body">
+                {% if exams %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Exam Name</th>
+                                <th>Type</th>
+                                <th>Academic Year</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for exam in exams %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ exam.name }}</strong></td>
+                                <td><span class="badge bg-info">{{ exam.get_exam_type_display }}</span></td>
+                                <td>{{ exam.academic_year }}</td>
+                                <td>{{ exam.start_date|date:"d M, Y" }}</td>
+                                <td>{{ exam.end_date|date:"d M, Y" }}</td>
+                                <td>
+                                    {% if exam.result_published %}
+                                        <span class="badge bg-success">Results Published</span>
+                                    {% elif exam.is_active %}
+                                        <span class="badge bg-primary">Active</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'examinations:exam_detail' exam.pk %}" 
+                                           class="btn btn-sm btn-info" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:exam_update' exam.pk %}" 
+                                           class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:exam_delete' exam.pk %}" 
+                                           class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No exams found!</h5>
+                    <p>Click "Create New Exam" to add your first exam.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

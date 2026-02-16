@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Remove Allocation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle"></i> Confirm Remove
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <i class="fas fa-times-circle fa-5x text-danger mb-4"></i>
+                
+                <h4>Remove this allocation?</h4>
+                
+                <div class="alert alert-warning mt-4">
+                    <strong>Teacher:</strong> {{ allocation.teacher.user.get_full_name }}<br>
+                    <strong>Subject:</strong> {{ allocation.subject.name }}<br>
+                    <strong>Class:</strong> {{ allocation.class_name }} - {{ allocation.section }}
+                </div>
+                
+                <form method="POST" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'teachers:subject_allocation_list' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-trash"></i> Yes, Remove
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

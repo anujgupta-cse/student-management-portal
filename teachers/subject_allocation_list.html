@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Subject Allocations{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-list"></i> Subject Allocations
+            </h2>
+            <a href="{% url 'teachers:assign_subject' %}" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Assign New
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">All Subject Allocations</h5>
+            </div>
+            <div class="card-body">
+                {% if allocations %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Teacher</th>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Academic Year</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for allocation in allocations %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <a href="{% url 'teachers:teacher_detail' allocation.teacher.pk %}">
+                                        {{ allocation.teacher.user.get_full_name }}
+                                    </a>
+                                </td>
+                                <td>{{ allocation.subject.name }} ({{ allocation.subject.code }})</td>
+                                <td>Class {{ allocation.class_name }}</td>
+                                <td>{{ allocation.section }}</td>
+                                <td>{{ allocation.academic_year }}</td>
+                                <td>
+                                    <a href="{% url 'teachers:delete_allocation' allocation.pk %}" 
+                                       class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No allocations found!</h5>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

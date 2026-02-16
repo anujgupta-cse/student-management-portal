@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">{{ title }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Exam *</label>
+                        {{ form.exam }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Subject *</label>
+                            {{ form.subject }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Class *</label>
+                            {{ form.class_name }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Section *</label>
+                            {{ form.section }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Exam Date *</label>
+                            {{ form.exam_date }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Start Time *</label>
+                            {{ form.start_time }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">End Time *</label>
+                            {{ form.end_time }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Duration (Minutes) *</label>
+                            {{ form.duration_minutes }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Total Marks *</label>
+                            {{ form.total_marks }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Passing Marks *</label>
+                            {{ form.passing_marks }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Room Number</label>
+                            {{ form.room_number }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Invigilator</label>
+                            {{ form.invigilator }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Instructions</label>
+                        {{ form.instructions }}
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'examinations:exam_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Schedule
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ student.user.get_full_name }} - Student Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-user-graduate"></i> Student Details
+            </h2>
+            <div>
+                <a href="{% url 'students:student_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+                <a href="{% url 'students:student_update' student.pk %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column - Profile Card -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                {% if student.user.profile_pic %}
+                    <img src="{{ student.user.profile_pic.url }}" 
+                         alt="{{ student.user.get_full_name }}" 
+                         class="rounded-circle mb-3" 
+                         width="150" height="150">
+                {% else %}
+                    <i class="fas fa-user-circle fa-10x text-primary mb-3"></i>
+                {% endif %}
+                
+                <h4>{{ student.user.get_full_name }}</h4>
+                <p class="text-muted">{{ student.admission_number }}</p>
+                
+                {% if student.is_active %}
+                    <span class="badge bg-success mb-3">Active Student</span>
+                {% else %}
+                    <span class="badge bg-danger mb-3">Inactive</span>
+                {% endif %}
+                
+                <hr>
+                
+                <div class="text-start">
+                    <p class="mb-2">
+                        <strong><i class="fas fa-envelope text-primary"></i> Email:</strong><br>
+                        {{ student.user.email }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-phone text-success"></i> Phone:</strong><br>
+                        {{ student.user.phone }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-calendar text-warning"></i> DOB:</strong><br>
+                        {{ student.user.date_of_birth|date:"d M, Y" }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-school text-info"></i> Class:</strong><br>
+                        Class {{ student.class_name }} - Section {{ student.section }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card mt-3">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary">
+                        <i class="fas fa-id-card"></i> Generate ID Card
+                    </a>
+                    <a href="#" class="btn btn-outline-success">
+                        <i class="fas fa-file-invoice-dollar"></i> Fee Details
+                    </a>
+                    <a href="#" class="btn btn-outline-warning">
+                        <i class="fas fa-certificate"></i> Certificates
+                    </a>
+                    <a href="#" class="btn btn-outline-info">
+                        <i class="fas fa-chart-line"></i> Performance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Column - Detailed Information -->
+    <div class="col-md-8">
+        <!-- Personal Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user"></i> Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Full Name:</strong><br>
+                        {{ student.user.get_full_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Gender:</strong><br>
+                        {{ student.get_gender_display }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Blood Group:</strong><br>
+                        {{ student.blood_group|default:"Not Specified" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Nationality:</strong><br>
+                        {{ student.nationality }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Religion:</strong><br>
+                        {{ student.religion|default:"Not Specified" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Category:</strong><br>
+                        {{ student.category|default:"Not Specified" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Academic Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> Academic Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Admission Number:</strong><br>
+                        {{ student.admission_number }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Roll Number:</strong><br>
+                        {{ student.roll_number }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Class & Section:</strong><br>
+                        Class {{ student.class_name }} - Section {{ student.section }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Academic Year:</strong><br>
+                        {{ student.academic_year }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Admission Date:</strong><br>
+                        {{ student.admission_date|date:"d M, Y" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Parent/Guardian Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-users"></i> Parent/Guardian Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <h6 class="text-primary">Father's Details</h6>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Name:</strong><br>
+                        {{ student.father_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ student.father_phone }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Occupation:</strong><br>
+                        {{ student.father_occupation|default:"Not Specified" }}
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <h6 class="text-primary">Mother's Details</h6>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Name:</strong><br>
+                        {{ student.mother_name|default:"Not Specified" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ student.mother_phone|default:"Not Specified" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Occupation:</strong><br>
+                        {{ student.mother_occupation|default:"Not Specified" }}
+                    </div>
+                </div>
+                
+                {% if student.guardian_name %}
+                <hr>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <h6 class="text-primary">Guardian's Details</h6>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Name:</strong><br>
+                        {{ student.guardian_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ student.guardian_phone }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Relation:</strong><br>
+                        {{ student.guardian_relation }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Medical Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-heartbeat"></i> Medical Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <strong>Health Issues:</strong><br>
+                        {{ student.health_issues|default:"None" }}
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <strong>Allergies:</strong><br>
+                        {{ student.allergies|default:"None" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Address Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> Address Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <strong>Current Address:</strong><br>
+                        {{ student.current_address }}
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <strong>Permanent Address:</strong><br>
+                        {{ student.permanent_address|default:"Same as current address" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Attendance -->
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Recent Attendance</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_attendance %}
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attendance in recent_attendance %}
+                            <tr>
+                                <td>{{ attendance.date|date:"d M, Y" }}</td>
+                                <td>
+                                    {% if attendance.status == 'present' %}
+                                        <span class="badge bg-success">Present</span>
+                                    {% elif attendance.status == 'absent' %}
+                                        <span class="badge bg-danger">Absent</span>
+                                    {% elif attendance.status == 'late' %}
+                                        <span class="badge bg-warning">Late</span>
+                                    {% else %}
+                                        <span class="badge bg-info">Half Day</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ attendance.remarks|default:"-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">No attendance records found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

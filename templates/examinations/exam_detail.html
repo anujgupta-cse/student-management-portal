@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ exam.name }} - Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-clipboard-list"></i> {{ exam.name }}
+            </h2>
+            <div>
+                <a href="{% url 'examinations:exam_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                <a href="{% url 'examinations:exam_update' exam.pk %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'examinations:schedule_add' exam.pk %}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add Schedule
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exam Info -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <p class="mb-2"><strong>Exam Type:</strong></p>
+                        <span class="badge bg-info">{{ exam.get_exam_type_display }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-2"><strong>Academic Year:</strong></p>
+                        <p>{{ exam.academic_year }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-2"><strong>Start Date:</strong></p>
+                        <p>{{ exam.start_date|date:"d M, Y" }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-2"><strong>End Date:</strong></p>
+                        <p>{{ exam.end_date|date:"d M, Y" }}</p>
+                    </div>
+                </div>
+                {% if exam.description %}
+                <hr>
+                <p class="mb-0"><strong>Description:</strong> {{ exam.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="{% url 'examinations:generate_admit_cards' exam.pk %}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-id-card"></i> Generate Admit Cards
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{% url 'examinations:generate_results' exam.pk %}" class="btn btn-outline-success w-100">
+                            <i class="fas fa-chart-bar"></i> Generate Results
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{% url 'examinations:result_list' exam.pk %}" class="btn btn-outline-info w-100">
+                            <i class="fas fa-list"></i> View Results
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="#" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-download"></i> Export Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exam Schedule -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt"></i> Exam Schedule ({{ total_schedules }})
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if schedules %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Time</th>
+                                <th>Duration</th>
+                                <th>Marks</th>
+                                <th>Room</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for schedule in schedules %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ schedule.exam_date|date:"d M, Y" }}</td>
+                                <td><strong>{{ schedule.subject.name }}</strong></td>
+                                <td>{{ schedule.class_name }} - {{ schedule.section }}</td>
+                                <td>{{ schedule.start_time|time:"H:i" }} - {{ schedule.end_time|time:"H:i" }}</td>
+                                <td>{{ schedule.duration_display }}</td>
+                                <td><span class="badge bg-success">{{ schedule.total_marks }}</span></td>
+                                <td>{{ schedule.room_number|default:"-" }}</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'examinations:marks_entry' schedule.pk %}" 
+                                           class="btn btn-sm btn-success" title="Enter Marks">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:create_online_test' schedule.pk %}" 
+                                           class="btn btn-sm btn-info" title="Create Online Test">
+                                            <i class="fas fa-laptop"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:schedule_update' schedule.pk %}" 
+                                           class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:schedule_delete' schedule.pk %}" 
+                                           class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No schedules added yet!</h5>
+                    <p>Click "Add Schedule" to create exam schedule.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Test Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0"><i class="fas fa-check-circle"></i> Test Submitted Successfully!</h4>
+            </div>
+            <div class="card-body">
+                <!-- Score Summary -->
+                <div class="row text-center mb-4">
+                    <div class="col-md-3">
+                        <h6>Your Score</h6>
+                        <h2 class="text-primary">{{ attempt.score }}</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Total Marks</h6>
+                        <h2>{{ attempt.total_marks }}</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Percentage</h6>
+                        <h2 class="text-success">{{ attempt.percentage|floatformat:2 }}%</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Status</h6>
+                        <h2>
+                            {% if attempt.percentage >= 40 %}
+                                <span class="text-success">Pass</span>
+                            {% else %}
+                                <span class="text-danger">Fail</span>
+                            {% endif %}
+                        </h2>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Answer Review -->
+                <h5 class="mb-3">Answer Review</h5>
+                {% for answer in answers %}
+                <div class="card mb-3 {% if answer.is_correct %}border-success{% else %}border-danger{% endif %}">
+                    <div class="card-header">
+                        <strong>Question {{ forloop.counter }}:</strong> {{ answer.question.question_text }}
+                        <span class="float-end">
+                            {% if answer.is_correct %}
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Correct</span>
+                            {% else %}
+                                <span class="badge bg-danger"><i class="fas fa-times"></i> Wrong</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        {% if answer.question.question_type == 'mcq' %}
+                        <p class="mb-1"><strong>Your Answer:</strong> {{ answer.selected_option }}</p>
+                        <p class="mb-1"><strong>Correct Answer:</strong> <span class="text-success">{{ answer.question.correct_option }}</span></p>
+                        {% if answer.question.explanation %}
+                        <p class="mb-0"><strong>Explanation:</strong> {{ answer.question.explanation }}</p>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="d-grid mt-4">
+                    <a href="{% url 'examinations:student_test_list' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Back to Tests
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

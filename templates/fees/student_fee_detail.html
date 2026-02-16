@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Fee Details - {{ student_fee.student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-file-invoice-dollar"></i> Fee Details
+            </h2>
+            <a href="{% url 'fees:student_fee_list' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Student Info -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Student Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong><br>{{ student_fee.student.user.get_full_name }}</p>
+                <p><strong>Admission No:</strong><br>{{ student_fee.student.admission_number }}</p>
+                <p><strong>Class:</strong><br>Class {{ student_fee.student.class_name }} - {{ student_fee.student.section }}</p>
+                <p><strong>Roll No:</strong><br>{{ student_fee.student.roll_number }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fee Summary -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Fee Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6>Fee Type</h6>
+                        <p class="lead">{{ student_fee.fee_structure.category.name }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6>Academic Year</h6>
+                        <p class="lead">{{ student_fee.academic_year }}</p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h6>Total Amount</h6>
+                        <h4 class="text-primary">₹{{ student_fee.total_amount }}</h4>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>Discount</h6>
+                        <h4 class="text-warning">₹{{ student_fee.discount_amount }}</h4>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>Final Amount</h6>
+                        <h4 class="text-info">₹{{ student_fee.final_amount }}</h4>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>Paid</h6>
+                        <h4 class="text-success">₹{{ student_fee.paid_amount }}</h4>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="text-center">
+                    <h5>Pending Amount</h5>
+                    <h2 class="text-danger">₹{{ student_fee.pending_amount }}</h2>
+                    
+                    {% if student_fee.pending_amount > 0 %}
+                    <a href="{% url 'fees:payment_collect' student_fee.pk %}" 
+                       class="btn btn-success btn-lg mt-3">
+                        <i class="fas fa-money-bill-wave"></i> Collect Payment
+                    </a>
+                    {% else %}
+                    <span class="badge bg-success fs-5 mt-3">Fully Paid</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment History -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Payment History</h5>
+            </div>
+            <div class="card-body">
+                {% if payments %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Receipt No</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Collected By</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in payments %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ payment.receipt_number }}</strong></td>
+                                <td>{{ payment.payment_date|date:"d M, Y" }}</td>
+                                <td><strong class="text-success">₹{{ payment.amount }}</strong></td>
+                                <td>
+                                    <span class="badge bg-info">{{ payment.get_payment_method_display }}</span>
+                                </td>
+                                <td>{{ payment.collected_by.get_full_name }}</td>
+                                <td>
+                                    <a href="{% url 'fees:payment_receipt' payment.pk %}" 
+                                       class="btn btn-sm btn-primary">
+                                        <i class="fas fa-receipt"></i> Receipt
+                                    </a>
+                                    <a href="{% url 'fees:payment_receipt_pdf' payment.pk %}" 
+                                       class="btn btn-sm btn-danger">
+                                        <i class="fas fa-file-pdf"></i> PDF
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">No payment history yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

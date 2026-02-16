@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Results{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Generate Exam Results</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-light border">
+                    <h5>Exam Details</h5>
+                    <p class="mb-1"><strong>Name:</strong> {{ exam.name }}</p>
+                    <p class="mb-1"><strong>Type:</strong> {{ exam.get_exam_type_display }}</p>
+                    <p class="mb-1"><strong>Academic Year:</strong> {{ exam.academic_year }}</p>
+                    <p class="mb-0"><strong>Duration:</strong> {{ exam.start_date|date:"d M, Y" }} to {{ exam.end_date|date:"d M, Y" }}</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle"></i> Important Information</h6>
+                    <ul class="mb-0">
+                        <li>This will calculate final results for all students who appeared in this exam</li>
+                        <li>Results will be calculated based on marks entered for all exam schedules</li>
+                        <li>Grades will be assigned based on percentage</li>
+                        <li>Ranks will be assigned based on total marks</li>
+                        <li>Students will be marked as Pass/Fail based on minimum passing criteria</li>
+                    </ul>
+                </div>
+                
+                <div class="card bg-light mb-3">
+                    <div class="card-body">
+                        <h6>Grading System</h6>
+                        <table class="table table-sm mb-0">
+                            <tr>
+                                <td><strong>A+</strong></td>
+                                <td>90% and above</td>
+                            </tr>
+                            <tr>
+                                <td><strong>A</strong></td>
+                                <td>80% - 89%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>B+</strong></td>
+                                <td>70% - 79%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>B</strong></td>
+                                <td>60% - 69%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>C</strong></td>
+                                <td>50% - 59%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>D</strong></td>
+                                <td>40% - 49%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>F</strong></td>
+                                <td>Below 40% (Fail)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg" 
+                                onclick="return confirm('Are you sure you want to generate results? This action cannot be undone.')">
+                            <i class="fas fa-chart-bar"></i> Generate Results
+                        </button>
+                        <a href="{% url 'examinations:exam_detail' exam.pk %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

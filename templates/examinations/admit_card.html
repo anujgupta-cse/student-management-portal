@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}Admit Card - {{ admit_card.student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Action Buttons -->
+        <div class="text-end mb-3 no-print">
+            <button onclick="window.print()" class="btn btn-primary">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <a href="{% url 'examinations:admit_card_pdf' admit_card.pk %}" class="btn btn-danger">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </a>
+        </div>
+        
+        <!-- Admit Card -->
+        <div class="card" id="admitCard">
+            <div class="card-body p-5">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h2 class="text-primary mb-0">SCHOOL MANAGEMENT PORTAL</h2>
+                    <h4 class="text-muted">ADMIT CARD</h4>
+                    <hr>
+                </div>
+                
+                <!-- Admit Card Details -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td width="40%"><strong>Admit Card No:</strong></td>
+                                <td>{{ admit_card.admit_card_number }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Student Name:</strong></td>
+                                <td>{{ admit_card.student.user.get_full_name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admission No:</strong></td>
+                                <td>{{ admit_card.student.admission_number }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Class:</strong></td>
+                                <td>{{ admit_card.student.class_name }} - {{ admit_card.student.section }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Roll No:</strong></td>
+                                <td>{{ admit_card.student.roll_number }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        {% if admit_card.student.user.profile_pic %}
+                            <img src="{{ admit_card.student.user.profile_pic.url }}" 
+                                 alt="Student Photo" class="img-thumbnail mb-2" 
+                                 width="150" height="150">
+                        {% else %}
+                            <div class="border p-4 mb-2">
+                                <i class="fas fa-user fa-5x text-muted"></i>
+                                <p class="mb-0 mt-2">Student Photo</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Exam Details -->
+                <div class="mb-4">
+                    <h5 class="bg-primary text-white p-2">Exam Details</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <td width="30%"><strong>Exam Name:</strong></td>
+                            <td>{{ admit_card.exam.name }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exam Type:</strong></td>
+                            <td>{{ admit_card.exam.get_exam_type_display }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Academic Year:</strong></td>
+                            <td>{{ admit_card.exam.academic_year }}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- Exam Schedule -->
+                <div class="mb-4">
+                    <h5 class="bg-success text-white p-2">Examination Schedule</h5>
+                    <table class="table table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Time</th>
+                                <th>Duration</th>
+                                <th>Room No</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for schedule in schedules %}
+                            <tr>
+                                <td>{{ schedule.exam_date|date:"d M, Y" }}</td>
+                                <td><strong>{{ schedule.subject.name }}</strong></td>
+                                <td>{{ schedule.start_time|time:"H:i" }} - {{ schedule.end_time|time:"H:i" }}</td>
+                                <td>{{ schedule.duration_display }}</td>
+                                <td>{{ schedule.room_number|default:"TBA" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="mb-4">
+                    <h5 class="bg-warning text-dark p-2">Important Instructions</h5>
+                    <ol>
+                        <li>Students must bring this admit card to the examination hall.</li>
+                        <li>Students should reach the exam hall 15 minutes before the scheduled time.</li>
+                        <li>Mobile phones and electronic devices are strictly prohibited in the examination hall.</li>
+                        <li>Students must carry a valid ID proof along with this admit card.</li>
+                        <li>Use of unfair means will result in cancellation of the examination.</li>
+                        <li>Students are advised to check the exam schedule carefully.</li>
+                        <li>Any discrepancy in the admit card should be reported immediately.</li>
+                    </ol>
+                </div>
+                
+                <!-- Signature -->
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Student's Signature</strong></p>
+                        <p>_____________________</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <p class="mb-1"><strong>Principal's Signature</strong></p>
+                        <p>_____________________</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">This is a computer generated admit card. No signature is required.</small><br>
+                    <small class="text-muted">Issued Date: {{ admit_card.issued_date|date:"d M, Y" }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        body {
+            background: white !important;
+        }
+        #admitCard {
+            box-shadow: none !important;
+            border: 2px solid #000 !important;
+        }
+    }
+</style>
+{% endblock %}

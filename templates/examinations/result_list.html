@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Exam Results - {{ exam.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-chart-line"></i> Exam Results - {{ exam.name }}
+            </h2>
+            <a href="{% url 'examinations:exam_detail' exam.pk %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Exam
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h4>{{ results.count }}</h4>
+                <p class="text-muted">Total Students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h4>{{ results|filter_by_status:'pass'|length }}</h4>
+                <p class="text-muted">Passed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-times-circle fa-3x text-danger mb-3"></i>
+                <h4>{{ results|filter_by_status:'fail'|length }}</h4>
+                <p class="text-muted">Failed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-percentage fa-3x text-info mb-3"></i>
+                <h4>{{ results|average_percentage|floatformat:2 }}%</h4>
+                <p class="text-muted">Class Average</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Merit List -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-trophy"></i> Top 10 Students</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for result in results|slice:":10" %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <h2 class="text-primary mb-0">{{ result.rank }}</h2>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">{{ result.student.user.get_full_name }}</h6>
+                                <small class="text-muted">{{ result.student.admission_number }}</small>
+                            </div>
+                            <div>
+                                <span class="badge bg-success fs-6">{{ result.percentage|floatformat:2 }}%</span>
+                                <span class="badge bg-primary">{{ result.grade }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- All Results -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">All Results</h5>
+            </div>
+            <div class="card-body">
+                {% if results %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student</th>
+                                <th>Admission No</th>
+                                <th>Class</th>
+                                <th>Total Marks</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td><strong>{{ result.rank }}</strong></td>
+                                <td>{{ result.student.user.get_full_name }}</td>
+                                <td>{{ result.student.admission_number }}</td>
+                                <td>{{ result.student.class_name }} - {{ result.student.section }}</td>
+                                <td>{{ result.total_marks_obtained }} / {{ result.total_max_marks }}</td>
+                                <td><strong>{{ result.percentage|floatformat:2 }}%</strong></td>
+                                <td><span class="badge bg-info">{{ result.grade }}</span></td>
+                                <td>
+                                    {% if result.result_status == 'pass' %}
+                                        <span class="badge bg-success">Pass</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Fail</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="{% url 'examinations:student_result' result.pk %}" 
+                                           class="btn btn-sm btn-info" title="View Result">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'examinations:report_card_pdf' result.pk %}" 
+                                           class="btn btn-sm btn-danger" title="Download PDF">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No results available!</h5>
+                    <p>Generate results first to see the data.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

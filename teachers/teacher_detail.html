@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ teacher.user.get_full_name }} - Teacher Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-chalkboard-teacher"></i> Teacher Details
+            </h2>
+            <div>
+                <a href="{% url 'teachers:teacher_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                <a href="{% url 'teachers:teacher_update' teacher.pk %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                {% if teacher.user.profile_pic %}
+                    <img src="{{ teacher.user.profile_pic.url }}" 
+                         alt="{{ teacher.user.get_full_name }}" 
+                         class="rounded-circle mb-3" 
+                         width="150" height="150">
+                {% else %}
+                    <i class="fas fa-user-circle fa-10x text-success mb-3"></i>
+                {% endif %}
+                
+                <h4>{{ teacher.user.get_full_name }}</h4>
+                <p class="text-muted">{{ teacher.employee_id }}</p>
+                
+                {% if teacher.is_active %}
+                    <span class="badge bg-success mb-3">Active</span>
+                {% else %}
+                    <span class="badge bg-danger mb-3">Inactive</span>
+                {% endif %}
+                
+                <hr>
+                
+                <div class="text-start">
+                    <p class="mb-2">
+                        <strong><i class="fas fa-envelope text-primary"></i> Email:</strong><br>
+                        {{ teacher.user.email }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-phone text-success"></i> Phone:</strong><br>
+                        {{ teacher.user.phone }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-briefcase text-warning"></i> Designation:</strong><br>
+                        {{ teacher.designation }}
+                    </p>
+                    <p class="mb-2">
+                        <strong><i class="fas fa-building text-info"></i> Department:</strong><br>
+                        {{ teacher.department|default:"Not Assigned" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'teachers:assign_subject' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-book"></i> Assign Subjects
+                    </a>
+                    <a href="{% url 'teachers:leave_request' %}" class="btn btn-outline-success">
+                        <i class="fas fa-calendar"></i> Apply Leave
+                    </a>
+                    <a href="#" class="btn btn-outline-warning">
+                        <i class="fas fa-clock"></i> View Schedule
+                    </a>
+                    <a href="#" class="btn btn-outline-info">
+                        <i class="fas fa-chart-line"></i> Performance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Column -->
+    <div class="col-md-8">
+        <!-- Personal Information -->
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user"></i> Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Full Name:</strong><br>
+                        {{ teacher.user.get_full_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Date of Birth:</strong><br>
+                        {{ teacher.user.date_of_birth|date:"d M, Y" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Email:</strong><br>
+                        {{ teacher.user.email }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ teacher.user.phone }}
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <strong>Address:</strong><br>
+                        {{ teacher.user.address|default:"Not Specified" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Employment Details -->
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-briefcase"></i> Employment Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Employee ID:</strong><br>
+                        {{ teacher.employee_id }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Joining Date:</strong><br>
+                        {{ teacher.joining_date|date:"d M, Y" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Employment Type:</strong><br>
+                        {{ teacher.get_employment_type_display }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Designation:</strong><br>
+                        {{ teacher.designation }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Department:</strong><br>
+                        {{ teacher.department|default:"Not Assigned" }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Salary:</strong><br>
+                        ₹{{ teacher.salary|default:"Not Specified" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Educational Qualifications -->
+        <div class="card mb-3">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> Educational Qualifications</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Qualification:</strong><br>
+                        {{ teacher.get_qualification_display }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Specialization:</strong><br>
+                        {{ teacher.specialization }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Experience:</strong><br>
+                        {{ teacher.experience_years }} years
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Contact -->
+        <div class="card mb-3">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-phone-alt"></i> Emergency Contact</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Name:</strong><br>
+                        {{ teacher.emergency_contact_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Relation:</strong><br>
+                        {{ teacher.emergency_relation }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ teacher.emergency_contact }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Assigned Subjects -->
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-book-open"></i> Assigned Subjects</h5>
+            </div>
+            <div class="card-body">
+                {% if assigned_subjects %}
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Academic Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for allocation in assigned_subjects %}
+                            <tr>
+                                <td>{{ allocation.subject.name }}</td>
+                                <td>Class {{ allocation.class_name }}</td>
+                                <td>{{ allocation.section }}</td>
+                                <td>{{ allocation.academic_year }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">No subjects assigned yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Recent Leaves -->
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-times"></i> Recent Leaves</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_leaves %}
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in recent_leaves %}
+                            <tr>
+                                <td>{{ leave.get_leave_type_display }}</td>
+                                <td>{{ leave.start_date|date:"d M" }} - {{ leave.end_date|date:"d M, Y" }}</td>
+                                <td>{{ leave.total_days }}</td>
+                                <td>
+                                    {% if leave.status == 'approved' %}
+                                        <span class="badge bg-success">Approved</span>
+                                    {% elif leave.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">No leave records found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

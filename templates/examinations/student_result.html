@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}Result - {{ result.student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Action Buttons -->
+        <div class="text-end mb-3 no-print">
+            <button onclick="window.print()" class="btn btn-primary">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <a href="{% url 'examinations:report_card_pdf' result.pk %}" class="btn btn-danger">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </a>
+            <a href="{% url 'examinations:result_list' result.exam.pk %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+        
+        <!-- Report Card -->
+        <div class="card" id="reportCard">
+            <div class="card-body p-5">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h2 class="text-primary mb-0">SCHOOL MANAGEMENT PORTAL</h2>
+                    <p class="text-muted">Report Card</p>
+                    <hr>
+                </div>
+                
+                <!-- Student Info -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td width="40%"><strong>Student Name:</strong></td>
+                                <td>{{ result.student.user.get_full_name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admission No:</strong></td>
+                                <td>{{ result.student.admission_number }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Class:</strong></td>
+                                <td>{{ result.student.class_name }} - {{ result.student.section }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Roll No:</strong></td>
+                                <td>{{ result.student.roll_number }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td><strong>Exam:</strong></td>
+                                <td>{{ result.exam.name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Academic Year:</strong></td>
+                                <td>{{ result.exam.academic_year }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date:</strong></td>
+                                <td>{{ result.generated_at|date:"d M, Y" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Marks Table -->
+                <h5 class="mb-3">Subject-wise Performance</h5>
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Max Marks</th>
+                            <th>Marks Obtained</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mark in subject_marks %}
+                        <tr>
+                            <td>{{ mark.exam_schedule.subject.name }}</td>
+                            <td>{{ mark.exam_schedule.total_marks }}</td>
+                            <td>
+                                {% if mark.is_absent %}
+                                    <span class="badge bg-secondary">AB</span>
+                                {% else %}
+                                    {{ mark.marks_obtained }}
+                                {% endif %}
+                            </td>
+                            <td>{{ mark.percentage|floatformat:2 }}%</td>
+                            <td><span class="badge bg-info">{{ mark.grade }}</span></td>
+                            <td>
+                                {% if mark.pass_status %}
+                                    <span class="badge bg-success">Pass</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Fail</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="table-primary">
+                            <td colspan="2"><strong>GRAND TOTAL</strong></td>
+                            <td><strong>{{ result.total_marks_obtained }}</strong></td>
+                            <td><strong>{{ result.percentage|floatformat:2 }}%</strong></td>
+                            <td><strong><span class="badge bg-primary fs-6">{{ result.grade }}</span></strong></td>
+                            <td>
+                                <strong>
+                                    {% if result.result_status == 'pass' %}
+                                        <span class="badge bg-success fs-6">PASS</span>
+                                    {% else %}
+                                        <span class="badge bg-danger fs-6">FAIL</span>
+                                    {% endif %}
+                                </strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Summary -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6>Performance Summary</h6>
+                                <p class="mb-1"><strong>Total Marks:</strong> {{ result.total_marks_obtained }} / {{ result.total_max_marks }}</p>
+                                <p class="mb-1"><strong>Percentage:</strong> {{ result.percentage|floatformat:2 }}%</p>
+                                <p class="mb-1"><strong>Grade:</strong> {{ result.grade }}</p>
+                                <p class="mb-0"><strong>Class Rank:</strong> {{ result.rank }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card {% if result.result_status == 'pass' %}bg-success{% else %}bg-danger{% endif %} text-white">
+                            <div class="card-body text-center">
+                                <h4 class="mb-0">RESULT: {{ result.result_status|upper }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if result.remarks %}
+                <div class="alert alert-info mt-4">
+                    <strong>Remarks:</strong> {{ result.remarks }}
+                </div>
+                {% endif %}
+                
+                <!-- Signature -->
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <p><strong>Class Teacher</strong></p>
+                        <p>_____________________</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <p><strong>Principal</strong></p>
+                        <p>_____________________</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">This is a computer generated report card.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        body {
+            background: white !important;
+        }
+        #reportCard {
+            box-shadow: none !important;
+        }
+    }
+</style>
+{% endblock %}

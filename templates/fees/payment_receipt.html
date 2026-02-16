@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Receipt - {{ payment.receipt_number }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Print Buttons -->
+        <div class="text-end mb-3 no-print">
+            <button onclick="window.print()" class="btn btn-primary">
+                <i class="fas fa-print"></i> Print Receipt
+            </button>
+            <a href="{% url 'fees:payment_receipt_pdf' payment.pk %}" class="btn btn-danger">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </a>
+            <a href="{% url 'fees:payment_list' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+        
+        <!-- Receipt -->
+        <div class="card" id="receipt">
+            <div class="card-body p-5">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h2 class="mb-0">SCHOOL MANAGEMENT PORTAL</h2>
+                    <p class="text-muted">Fee Payment Receipt</p>
+                    <hr>
+                </div>
+                
+                <!-- Receipt Info -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Receipt No:</strong> {{ payment.receipt_number }}</p>
+                        <p class="mb-1"><strong>Date:</strong> {{ payment.payment_date|date:"d M, Y" }}</p>
+                        <p class="mb-0"><strong>Time:</strong> {{ payment.created_at|date:"h:i A" }}</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <h3 class="text-success mb-0">₹{{ payment.amount }}</h3>
+                        <p class="text-muted">Amount Paid</p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Student Details -->
+                <div class="mb-4">
+                    <h5 class="text-primary mb-3">Student Details</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Name:</strong> {{ payment.student_fee.student.user.get_full_name }}</p>
+                            <p class="mb-1"><strong>Admission No:</strong> {{ payment.student_fee.student.admission_number }}</p>
+                            <p class="mb-0"><strong>Class:</strong> {{ payment.student_fee.student.class_name }} - {{ payment.student_fee.student.section }}</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Roll No:</strong> {{ payment.student_fee.student.roll_number }}</p>
+                            <p class="mb-1"><strong>Father's Name:</strong> {{ payment.student_fee.student.father_name }}</p>
+                            <p class="mb-0"><strong>Phone:</strong> {{ payment.student_fee.student.father_phone }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Payment Details -->
+                <div class="mb-4">
+                    <h5 class="text-success mb-3">Payment Details</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <td><strong>Fee Type:</strong></td>
+                            <td>{{ payment.student_fee.fee_structure.category.name }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Academic Year:</strong></td>
+                            <td>{{ payment.student_fee.academic_year }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amount Paid:</strong></td>
+                            <td><strong class="text-success">₹{{ payment.amount }}</strong></td>
+                        </tr>
+                        {% if payment.late_fee > 0 %}
+                        <tr>
+                            <td><strong>Late Fee:</strong></td>
+                            <td class="text-danger">₹{{ payment.late_fee }}</td>
+                        </tr>
+                        {% endif %}
+                        <tr>
+                            <td><strong>Payment Method:</strong></td>
+                            <td>{{ payment.get_payment_method_display }}</td>
+                        </tr>
+                        {% if payment.transaction_id %}
+                        <tr>
+                            <td><strong>Transaction ID:</strong></td>
+                            <td>{{ payment.transaction_id }}</td>
+                        </tr>
+                        {% endif %}
+                        <tr class="table-success">
+                            <td><strong>Total Paid:</strong></td>
+                            <td><strong>₹{{ payment.amount }}</strong></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <hr>
+                
+                <!-- Fee Summary -->
+                <div class="mb-4">
+                    <h5 class="text-info mb-3">Fee Summary</h5>
+                    <div class="row">
+                        <div class="col-4 text-center">
+                            <p class="text-muted mb-1">Total Fee</p>
+                            <h5>₹{{ payment.student_fee.final_amount }}</h5>
+                        </div>
+                        <div class="col-4 text-center">
+                            <p class="text-muted mb-1">Total Paid</p>
+                            <h5 class="text-success">₹{{ payment.student_fee.paid_amount }}</h5>
+                        </div>
+                        <div class="col-4 text-center">
+                            <p class="text-muted mb-1">Balance</p>
+                            <h5 class="text-danger">₹{{ payment.student_fee.pending_amount }}</h5>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if payment.remarks %}
+                <hr>
+                <div class="mb-4">
+                    <p class="mb-1"><strong>Remarks:</strong></p>
+                    <p class="text-muted">{{ payment.remarks }}</p>
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <!-- Footer -->
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Collected By:</strong></p>
+                        <p>{{ payment.collected_by.get_full_name }}</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <p class="mb-1"><strong>Signature</strong></p>
+                        <p>_________________</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">This is a computer generated receipt and does not require signature.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        
+        body {
+            background: white !important;
+        }
+        
+        #receipt {
+            box-shadow: none !important;
+            border: none !important;
+        }
+    }
+</style>
+{% endblock %}

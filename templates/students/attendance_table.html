@@ -1,0 +1,87 @@
+{% if students %}
+<div class="mb-3">
+    <button type="button" onclick="markAll('present')" class="btn btn-success btn-sm">
+        <i class="fas fa-check-double"></i> Mark All Present
+    </button>
+    <button type="button" onclick="markAll('absent')" class="btn btn-danger btn-sm">
+        <i class="fas fa-times"></i> Mark All Absent
+    </button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th width="5%">#</th>
+                <th width="15%">Roll No</th>
+                <th width="25%">Student Name</th>
+                <th width="30%">Status</th>
+                <th width="25%">Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ student.roll_number }}</td>
+                <td>
+                    {% if student.user.profile_pic %}
+                        <img src="{{ student.user.profile_pic.url }}" 
+                             class="rounded-circle me-2" width="30" height="30">
+                    {% endif %}
+                    {{ student.user.get_full_name }}
+                </td>
+                <td>
+                    <input type="hidden" name="status_{{ student.id }}" class="attendance-status" value="present">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-success btn-sm active" 
+                                data-status="present"
+                                onclick="setStatus({{ student.id }}, 'present', this)">
+                            <i class="fas fa-check"></i> Present
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" 
+                                data-status="absent"
+                                onclick="setStatus({{ student.id }}, 'absent', this)">
+                            <i class="fas fa-times"></i> Absent
+                        </button>
+                        <button type="button" class="btn btn-warning btn-sm" 
+                                data-status="late"
+                                onclick="setStatus({{ student.id }}, 'late', this)">
+                            <i class="fas fa-clock"></i> Late
+                        </button>
+                        <button type="button" class="btn btn-info btn-sm" 
+                                data-status="half_day"
+                                onclick="setStatus({{ student.id }}, 'half_day', this)">
+                            <i class="fas fa-user-clock"></i> Half Day
+                        </button>
+                    </div>
+                </td>
+                <td>
+                    <input type="text" name="remarks_{{ student.id }}" 
+                           class="form-control form-control-sm" 
+                           placeholder="Optional remarks...">
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function setStatus(studentId, status, button) {
+    // Update hidden input
+    document.querySelector(`input[name="status_${studentId}"]`).value = status;
+    
+    // Update button states
+    const row = button.closest('tr');
+    row.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+}
+</script>
+{% else %}
+<div class="alert alert-info text-center">
+    <i class="fas fa-info-circle fa-3x mb-3"></i>
+    <h5>No students found!</h5>
+    <p>No students are enrolled in this class and section.</p>
+</div>
+{% endif %}

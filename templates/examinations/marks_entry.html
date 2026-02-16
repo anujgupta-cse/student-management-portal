@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Marks Entry{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-white mb-4">
+            <i class="fas fa-pen"></i> Marks Entry
+        </h2>
+    </div>
+</div>
+
+<!-- Exam Details -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Exam Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <p class="mb-1"><strong>Exam:</strong> {{ schedule.exam.name }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-1"><strong>Subject:</strong> {{ schedule.subject.name }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-1"><strong>Class:</strong> {{ schedule.class_name }} - {{ schedule.section }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="mb-1"><strong>Total Marks:</strong> {{ schedule.total_marks }}</p>
+                        <p class="mb-0"><strong>Passing:</strong> {{ schedule.passing_marks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Marks Entry Form -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Enter Marks for Students</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th width="5%">#</th>
+                                    <th width="15%">Roll No</th>
+                                    <th width="25%">Student Name</th>
+                                    <th width="15%">Marks Obtained</th>
+                                    <th width="10%">Absent</th>
+                                    <th width="30%">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ student.roll_number }}</td>
+                                    <td>
+                                        {% if student.user.profile_pic %}
+                                            <img src="{{ student.user.profile_pic.url }}" 
+                                                 class="rounded-circle me-2" width="30" height="30">
+                                        {% endif %}
+                                        {{ student.user.get_full_name }}
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               name="marks_{{ student.pk }}" 
+                                               class="form-control" 
+                                               min="0" 
+                                               max="{{ schedule.total_marks }}"
+                                               step="0.5"
+                                               value="{% if student.pk in existing_marks %}{{ existing_marks|get_item:student.pk|attr:'marks_obtained' }}{% endif %}"
+                                               placeholder="0">
+                                    </td>
+                                    <td class="text-center">
+                                        <input type="checkbox" 
+                                               name="absent_{{ student.pk }}" 
+                                               class="form-check-input"
+                                               {% if student.pk in existing_marks and existing_marks|get_item:student.pk|attr:'is_absent' %}checked{% endif %}>
+                                    </td>
+                                    <td>
+                                        <input type="text" 
+                                               name="remarks_{{ student.pk }}" 
+                                               class="form-control" 
+                                               value="{% if student.pk in existing_marks %}{{ existing_marks|get_item:student.pk|attr:'remarks' }}{% endif %}"
+                                               placeholder="Optional">
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Note:</strong> Check "Absent" box for students who didn't appear in the exam. You can enter decimal marks (e.g., 18.5).
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'examinations:exam_detail' schedule.exam.pk %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Save Marks
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-disable marks field when absent is checked
+document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        const row = this.closest('tr');
+        const marksInput = row.querySelector('input[type="number"]');
+        
+        if (this.checked) {
+            marksInput.value = '0';
+            marksInput.disabled = true;
+        } else {
+            marksInput.disabled = false;
+        }
+    });
+});
+</script>
+{% endblock %}

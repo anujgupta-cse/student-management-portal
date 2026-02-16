@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Teacher{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle"></i> Confirm Delete
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <i class="fas fa-user-times fa-5x text-danger mb-4"></i>
+                
+                <h4>Are you sure you want to delete this teacher?</h4>
+                
+                <div class="alert alert-warning mt-4">
+                    <strong>Teacher Details:</strong><br>
+                    <strong>Name:</strong> {{ teacher.user.get_full_name }}<br>
+                    <strong>Employee ID:</strong> {{ teacher.employee_id }}<br>
+                    <strong>Designation:</strong> {{ teacher.designation }}
+                </div>
+                
+                <p class="text-muted">
+                    <i class="fas fa-info-circle"></i> 
+                    This will deactivate the teacher account.
+                </p>
+                
+                <form method="POST" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'teachers:teacher_detail' teacher.pk %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-trash"></i> Yes, Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

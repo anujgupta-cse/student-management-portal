@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">{{ title }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Subject *</label>
+                            {{ form.subject }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Class *</label>
+                            {{ form.class_name }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Question Text *</label>
+                        {{ form.question_text }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Question Type *</label>
+                            {{ form.question_type }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Difficulty *</label>
+                            {{ form.difficulty }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Marks *</label>
+                            {{ form.marks }}
+                        </div>
+                    </div>
+                    
+                    <!-- MCQ Options -->
+                    <div id="mcq-options">
+                        <h6 class="text-primary mb-3">MCQ Options</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Option A</label>
+                                {{ form.option_a }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Option B</label>
+                                {{ form.option_b }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Option C</label>
+                                {{ form.option_c }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Option D</label>
+                                {{ form.option_d }}
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Correct Option</label>
+                                {{ form.correct_option }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- True/False -->
+                    <div id="true-false-option">
+                        <h6 class="text-primary mb-3">True/False</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Correct Answer</label>
+                            {{ form.correct_answer }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Explanation (Optional)</label>
+                        {{ form.explanation }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.is_active }}
+                            <label class="form-check-label">Active Status</label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'examinations:question_bank' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save"></i> Save Question
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleQuestionFields() {
+    const questionType = document.querySelector('select[name="question_type"]').value;
+    const mcqOptions = document.getElementById('mcq-options');
+    const trueFalseOption = document.getElementById('true-false-option');
+    
+    if (questionType === 'mcq') {
+        mcqOptions.style.display = 'block';
+        trueFalseOption.style.display = 'none';
+    } else if (questionType === 'true_false') {
+        mcqOptions.style.display = 'none';
+        trueFalseOption.style.display = 'block';
+    } else {
+        mcqOptions.style.display = 'none';
+        trueFalseOption.style.display = 'none';
+    }
+}
+
+// Call on page load
+document.addEventListener('DOMContentLoaded', function() {
+    toggleQuestionFields();
+});
+</script>
+{% endblock %}

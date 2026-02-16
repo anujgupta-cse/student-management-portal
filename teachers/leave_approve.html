@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Review Leave Request{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-check-circle"></i> Review Leave Request
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Leave Details -->
+                <div class="alert alert-light border">
+                    <h5 class="mb-3">Leave Details</h5>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Teacher:</strong></div>
+                        <div class="col-md-8">
+                            <a href="{% url 'teachers:teacher_detail' leave.teacher.pk %}">
+                                {{ leave.teacher.user.get_full_name }}
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Employee ID:</strong></div>
+                        <div class="col-md-8">{{ leave.teacher.employee_id }}</div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Department:</strong></div>
+                        <div class="col-md-8">{{ leave.teacher.department|default:"N/A" }}</div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Leave Type:</strong></div>
+                        <div class="col-md-8">
+                            <span class="badge bg-info">{{ leave.get_leave_type_display }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Start Date:</strong></div>
+                        <div class="col-md-8">{{ leave.start_date|date:"d M, Y" }}</div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>End Date:</strong></div>
+                        <div class="col-md-8">{{ leave.end_date|date:"d M, Y" }}</div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Total Days:</strong></div>
+                        <div class="col-md-8"><strong>{{ leave.total_days }} days</strong></div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Applied On:</strong></div>
+                        <div class="col-md-8">{{ leave.created_at|date:"d M, Y h:i A" }}</div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-4"><strong>Reason:</strong></div>
+                        <div class="col-md-8">{{ leave.reason }}</div>
+                    </div>
+                </div>
+                
+                <!-- Approval Form -->
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Remarks (Optional)</label>
+                        <textarea name="remarks" class="form-control" rows="3" 
+                                  placeholder="Add your remarks here..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'teachers:leave_list' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" name="action" value="reject" class="btn btn-danger btn-lg">
+                            <i class="fas fa-times"></i> Reject
+                        </button>
+                        <button type="submit" name="action" value="approve" class="btn btn-success btn-lg">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

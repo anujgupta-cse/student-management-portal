@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Bulk Fee Assignment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-users"></i> Bulk Fee Assignment</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Note:</strong> This will assign fees to all active students in the selected class and section.
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Class *</label>
+                            {{ form.class_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Section *</label>
+                            {{ form.section }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Fee Structure *</label>
+                        {{ form.fee_structure }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Academic Year *</label>
+                        {{ form.academic_year }}
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'fees:student_fee_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-info">
+                            <i class="fas fa-check"></i> Assign to All Students
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

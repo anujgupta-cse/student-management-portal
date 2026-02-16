@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">{{ title }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Student *</label>
+                        {{ form.student }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Fee Structure *</label>
+                        {{ form.fee_structure }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total Amount *</label>
+                            {{ form.total_amount }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Academic Year *</label>
+                            {{ form.academic_year }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Discount Amount</label>
+                            {{ form.discount_amount }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Discount Reason</label>
+                            {{ form.discount_reason }}
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'fees:student_fee_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save"></i> Assign Fee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

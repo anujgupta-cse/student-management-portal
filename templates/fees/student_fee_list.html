@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Fees{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-user-graduate"></i> Student Fee Management
+            </h2>
+            <div>
+                <a href="{% url 'fees:bulk_fee_assignment' %}" class="btn btn-info btn-lg me-2">
+                    <i class="fas fa-users"></i> Bulk Assignment
+                </a>
+                <a href="{% url 'fees:student_fee_assign' %}" class="btn btn-success btn-lg">
+                    <i class="fas fa-plus"></i> Assign Fee
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search and Filter -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Search Student</label>
+                        <input type="text" name="search" class="form-control" 
+                               placeholder="Search by name or admission number...">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Class</label>
+                        <input type="text" name="class" class="form-control" placeholder="Class">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Student Fees Table -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Student Fees ({{ total_fees }})</h5>
+            </div>
+            <div class="card-body">
+                {% if student_fees %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Student</th>
+                                <th>Class</th>
+                                <th>Fee Type</th>
+                                <th>Total Amount</th>
+                                <th>Paid</th>
+                                <th>Pending</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for fee in student_fees %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <strong>{{ fee.student.user.get_full_name }}</strong><br>
+                                    <small class="text-muted">{{ fee.student.admission_number }}</small>
+                                </td>
+                                <td>Class {{ fee.student.class_name }} - {{ fee.student.section }}</td>
+                                <td>{{ fee.fee_structure.category.name }}</td>
+                                <td><strong>₹{{ fee.final_amount }}</strong></td>
+                                <td><span class="text-success">₹{{ fee.paid_amount }}</span></td>
+                                <td>
+                                    {% if fee.pending_amount > 0 %}
+                                        <span class="text-danger"><strong>₹{{ fee.pending_amount }}</strong></span>
+                                    {% else %}
+                                        <span class="badge bg-success">Paid</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'fees:student_fee_detail' fee.pk %}" 
+                                           class="btn btn-sm btn-info" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        {% if fee.pending_amount > 0 %}
+                                        <a href="{% url 'fees:payment_collect' fee.pk %}" 
+                                           class="btn btn-sm btn-success" title="Collect Payment">
+                                            <i class="fas fa-money-bill"></i>
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No student fees found!</h5>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

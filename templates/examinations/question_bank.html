@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Question Bank{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">
+                <i class="fas fa-question-circle"></i> Question Bank
+            </h2>
+            <a href="{% url 'examinations:question_add' %}" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Add Question
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Subject</label>
+                        <select name="subject" class="form-select">
+                            <option value="">All Subjects</option>
+                            <!-- Add subjects dynamically -->
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Class</label>
+                        <input type="text" name="class" class="form-control" placeholder="Enter class">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Question Type</label>
+                        <select name="type" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="mcq">MCQ</option>
+                            <option value="true_false">True/False</option>
+                            <option value="short">Short Answer</option>
+                            <option value="long">Long Answer</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Questions List -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">All Questions ({{ total_questions }})</h5>
+            </div>
+            <div class="card-body">
+                {% if questions %}
+                {% for question in questions %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="flex-grow-1">
+                                <h6 class="card-title">
+                                    <span class="badge bg-primary">{{ question.subject.name }}</span>
+                                    <span class="badge bg-info">Class {{ question.class_name }}</span>
+                                    <span class="badge bg-secondary">{{ question.get_question_type_display }}</span>
+                                    <span class="badge bg-warning text-dark">{{ question.get_difficulty_display }}</span>
+                                </h6>
+                                <p class="card-text"><strong>Q:</strong> {{ question.question_text }}</p>
+                                
+                                {% if question.question_type == 'mcq' %}
+                                <div class="ms-3">
+                                    <p class="mb-1">A) {{ question.option_a }}</p>
+                                    <p class="mb-1">B) {{ question.option_b }}</p>
+                                    <p class="mb-1">C) {{ question.option_c }}</p>
+                                    <p class="mb-1">D) {{ question.option_d }}</p>
+                                    <p class="text-success"><strong>Answer: {{ question.correct_option }}</strong></p>
+                                </div>
+                                {% elif question.question_type == 'true_false' %}
+                                <p class="text-success"><strong>Answer: {{ question.correct_answer }}</strong></p>
+                                {% endif %}
+                                
+                                <small class="text-muted">Marks: {{ question.marks }}</small>
+                            </div>
+                            <div class="btn-group-vertical" role="group">
+                                <a href="{% url 'examinations:question_update' question.pk %}" 
+                                   class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'examinations:question_delete' question.pk %}" 
+                                   class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <h5>No questions found!</h5>
+                    <p>Click "Add Question" to create questions.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,553 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Parent Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-white mb-4">
+            <i class="fas fa-users"></i> Parent Dashboard
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Welcome Card -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    {% if user.profile_pic %}
+                        <img src="{{ user.profile_pic.url }}" 
+                             alt="{{ user.get_full_name }}" 
+                             class="rounded-circle me-3" 
+                             width="80" height="80">
+                    {% else %}
+                        <i class="fas fa-user-friends fa-4x text-primary me-3"></i>
+                    {% endif %}
+                    <div>
+                        <h3 class="mb-0">Welcome, {{ user.first_name }} {{ user.last_name }}!</h3>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-id-badge"></i> Parent/Guardian
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-envelope"></i> {{ user.email }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Children Overview -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-child"></i> My Children</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Child 1 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-user-graduate fa-3x text-primary me-3"></i>
+                                    <div>
+                                        <h5 class="mb-0">Aarav Kumar</h5>
+                                        <small class="text-muted">Class 10 - Section A</small>
+                                    </div>
+                                </div>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h6 class="text-success">85%</h6>
+                                        <small>Avg. Grade</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h6 class="text-info">92%</h6>
+                                        <small>Attendance</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h6 class="text-warning">5</h6>
+                                        <small>Pending</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Child 2 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-user-graduate fa-3x text-success me-3"></i>
+                                    <div>
+                                        <h5 class="mb-0">Ananya Kumar</h5>
+                                        <small class="text-muted">Class 8 - Section B</small>
+                                    </div>
+                                </div>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h6 class="text-success">91%</h6>
+                                        <small>Avg. Grade</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h6 class="text-info">95%</h6>
+                                        <small>Attendance</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h6 class="text-warning">3</h6>
+                                        <small>Pending</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Parent Quick Actions -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="#" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-chart-line"></i><br>View Progress
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#" class="btn btn-outline-success w-100">
+                            <i class="fas fa-calendar-check"></i><br>Attendance Report
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-file-invoice-dollar"></i><br>Fee Payment
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'accounts:profile' %}" class="btn btn-outline-info w-100">
+                            <i class="fas fa-user-edit"></i><br>My Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Aarav's Performance -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Aarav's Recent Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Test</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-calculator text-primary"></i> Mathematics</td>
+                                <td>Unit 1</td>
+                                <td>85/100</td>
+                                <td><span class="badge bg-success">A</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-flask text-success"></i> Physics</td>
+                                <td>Unit 2</td>
+                                <td>78/100</td>
+                                <td><span class="badge bg-success">B+</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-atom text-info"></i> Chemistry</td>
+                                <td>Unit 1</td>
+                                <td>92/100</td>
+                                <td><span class="badge bg-success">A+</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-book text-warning"></i> English</td>
+                                <td>Unit 3</td>
+                                <td>88/100</td>
+                                <td><span class="badge bg-success">A</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ananya's Performance -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Ananya's Recent Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Test</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-calculator text-primary"></i> Mathematics</td>
+                                <td>Unit 2</td>
+                                <td>94/100</td>
+                                <td><span class="badge bg-success">A+</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-flask text-success"></i> Science</td>
+                                <td>Unit 3</td>
+                                <td>88/100</td>
+                                <td><span class="badge bg-success">A</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-flag text-info"></i> Hindi</td>
+                                <td>Unit 1</td>
+                                <td>90/100</td>
+                                <td><span class="badge bg-success">A</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-book text-warning"></i> English</td>
+                                <td>Unit 2</td>
+                                <td>92/100</td>
+                                <td><span class="badge bg-success">A+</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Attendance Overview -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Aarav's Attendance</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Overall Attendance</span>
+                        <strong>92%</strong>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: 92%;" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                            92%
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h5 class="text-success">184</h5>
+                        <small>Present</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-danger">16</h5>
+                        <small>Absent</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-warning">0</h5>
+                        <small>Late</small>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="fas fa-info-circle"></i> 
+                    Attendance is good. Keep it up!
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ananya's Attendance -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Ananya's Attendance</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Overall Attendance</span>
+                        <strong>95%</strong>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                            95%
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h5 class="text-success">171</h5>
+                        <small>Present</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-danger">9</h5>
+                        <small>Absent</small>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="text-warning">0</h5>
+                        <small>Late</small>
+                    </div>
+                </div>
+                
+                <div class="alert alert-success mt-3 mb-0">
+                    <i class="fas fa-check-circle"></i> 
+                    Excellent attendance record!
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upcoming Exams -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Upcoming Exams (Aarav)</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">Mathematics - Unit Test</h6>
+                            <small class="text-muted">Class 10 - Section A</small>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Nov 18, 2025</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">Physics - Mid Term</h6>
+                            <small class="text-muted">Class 10 - Section A</small>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Nov 22, 2025</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">Chemistry - Lab Exam</h6>
+                            <small class="text-muted">Class 10 - Section A</small>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Nov 25, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pending Assignments -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-tasks"></i> Pending Assignments (Ananya)</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">Science - Project Work</h6>
+                            <small class="text-muted">Solar System Model</small>
+                        </div>
+                        <span class="badge bg-warning rounded-pill">Nov 20, 2025</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">Mathematics - Worksheet</h6>
+                            <small class="text-muted">Algebra Problems</small>
+                        </div>
+                        <span class="badge bg-warning rounded-pill">Nov 21, 2025</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">English - Essay Writing</h6>
+                            <small class="text-muted">My Favorite Book</small>
+                        </div>
+                        <span class="badge bg-warning rounded-pill">Nov 23, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fee Status -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-file-invoice-dollar"></i> Fee Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <h6 class="card-title">Aarav Kumar - Class 10</h6>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Total Fee:</span>
+                                    <strong>₹50,000</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Paid:</span>
+                                    <strong class="text-success">₹50,000</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Balance:</span>
+                                    <strong class="text-success">₹0</strong>
+                                </div>
+                                <div class="alert alert-success mt-3 mb-0">
+                                    <i class="fas fa-check-circle"></i> All fees paid
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-warning">
+                            <div class="card-body">
+                                <h6 class="card-title">Ananya Kumar - Class 8</h6>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Total Fee:</span>
+                                    <strong>₹45,000</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Paid:</span>
+                                    <strong class="text-success">₹30,000</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Balance:</span>
+                                    <strong class="text-danger">₹15,000</strong>
+                                </div>
+                                <div class="alert alert-warning mt-3 mb-0">
+                                    <i class="fas fa-exclamation-triangle"></i> Due: Nov 30, 2025
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Teacher Communication -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-comments"></i> Recent Communications</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-user-tie text-primary"></i> From: Ms. Priya Sharma (Math Teacher)</h6>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                        <p class="mb-1"><strong>Re: Aarav's Math Performance</strong></p>
+                        <p class="mb-1">Aarav has shown great improvement in mathematics. Please encourage him to continue practicing.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-user-tie text-success"></i> From: Mr. Rajesh Gupta (Class Teacher)</h6>
+                            <small class="text-muted">3 days ago</small>
+                        </div>
+                        <p class="mb-1"><strong>Re: Parent-Teacher Meeting</strong></p>
+                        <p class="mb-1">Parent-teacher meeting scheduled for November 25, 2025. Please confirm your availability.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-user-tie text-info"></i> From: Mrs. Neeta Verma (English Teacher)</h6>
+                            <small class="text-muted">5 days ago</small>
+                        </div>
+                        <p class="mb-1"><strong>Re: Ananya's Creative Writing</strong></p>
+                        <p class="mb-1">Ananya's essay on environmental conservation was excellent. She has a natural talent for writing.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- School Notices -->
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-bullhorn"></i> School Notices</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-bell text-warning"></i> School Annual Day - 2025</h6>
+                            <small class="text-muted">2 days ago</small>
+                        </div>
+                        <p class="mb-1">Annual day celebrations will be held on December 15, 2025. Parents are cordially invited.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-calendar text-info"></i> Winter Vacation Schedule</h6>
+                            <small class="text-muted">1 week ago</small>
+                        </div>
+                        <p class="mb-1">Winter vacation starts from December 25, 2025. School reopens on January 5, 2026.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1"><i class="fas fa-user-md text-danger"></i> Health Check-up Camp</h6>
+                            <small class="text-muted">1 week ago</small>
+                        </div>
+                        <p class="mb-1">Free health check-up camp for all students on November 28, 2025. Participation is mandatory.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,.2);
+    }
+    .progress {
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+    }
+    .list-group-item {
+        transition: background-color 0.2s;
+    }
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}
